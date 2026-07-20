@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фотостатус</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+</head>
+<body>
+    <div class="container">
+        <button id="backBtn" class="button button_gray back-button hidden" type="button">&larr; Назад</button>
+        <div class="stages-track" id="stagesTrack">
+        <section class="stage active" id="stage-mode">
+            <h1>Фотостатус</h1>
+            <p>Выберите режим, чтобы начать.</p>
+            <div class="stage-content">
+                <div class="mode-preview mode-4" id="modePreview">
+                    <div class="mode-preview-box"></div>
+                    <div class="mode-preview-box"></div>
+                    <div class="mode-preview-box"></div>
+                    <div class="mode-preview-box"></div>
+                    <div class="mode-preview-box"></div>
+                    <div class="mode-preview-box"></div>
+                </div>
+                <div class="mode-picker">
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="4" checked>
+                        4 фото
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="5">
+                        5 фото
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="6">
+                        6 фото
+                    </label>
+                </div>
+                <button id="modeNextBtn" class="button button_blue" type="button">Далее</button>
+            </div>
+        </section>
+
+        <section class="stage" id="stage-upload">
+            <div class="stage-heading">
+                <h2>Загрузите фото</h2>
+                <p class="stage-subtitle">Режим: <span class="mode-subtitle-text">4 фото</span></p>
+            </div>
+            <div class="stage-content">
+                <p>Выберите фото для обработки.</p>
+                <input type="file" id="fileInput" accept="image/*" class="file-input">
+                <button id="fileBtn" class="button button_blue" type="button">Выбрать фото</button>
+            </div>
+        </section>
+
+        <section class="stage" id="stage-canvas">
+            <div class="stage-heading">
+                <h2>Обрезка</h2>
+                <p class="stage-subtitle">Режим: <span class="mode-subtitle-text">4 фото</span></p>
+            </div>
+            <div class="stage-content">
+                <div id="canvasWrap" class="canvas-wrap">
+                    <img id="sourceImg" alt="Исходное изображение" draggable="false">
+                </div>
+            </div>
+            <div class="stage-footer">
+                <button id="resetBtn" class="button button_gray" type="button">Сбросить выделение</button>
+                <button id="generateBtn" class="button button_blue" type="button">Сгенерировать фото</button>
+            </div>
+        </section>
+
+        <section class="stage" id="stage-results">
+            <div class="stage-heading">
+                <h2>Результат</h2>
+                <p class="stage-subtitle">Режим: <span class="mode-subtitle-text">4 фото</span></p>
+            </div>
+            <div class="stage-content">
+                <div class="preview-strip" id="previewStrip"></div>
+                <div class="next-steps">
+                    <h3>Что дальше?</h3>
+                    <ul>
+                        <li>Скачайте каждое фото по отдельности или нажмите кнопку ниже, чтобы скачать архив со всеми фото (скорее всего не сработает внутри OpenVK).</li>
+                        <li>
+                            Перейдите на свою страницу, и
+                            <ul>
+                                <li>если вы используете тему VKify16, нажмите кнопку «Добавить фотографии» справа от блока с фотографиями;</li>
+                                <li>если используете другую тему, откройте диалог прикрепления фото в редакторе записи;</li>
+                                <li>загрузите каждое фото в обратном порядке.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="stage-footer downloads">
+                <button id="dlZip" class="button button_blue" type="button">Скачать архивом</button>
+            </div>
+        </section>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
